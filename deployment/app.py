@@ -42,7 +42,7 @@ DurationOfPitch = st.number_input("Duration of Pitch (Duration of the sales pitc
 input_data = pd.DataFrame([{
     'Age': Age,
     'TypeofContact': 1 if TypeofContact == "Company Invited" else 0,
-    'CityTier': CityTier,
+    'CityTier': 3 if CityTier == "Tier 1" else 2 if CityTier == "Tier 2" else 1,
     'Occupation': 1 if Occupation == "Salaried" else 0,
     'Gender': Gender,
     'NumberOfPersonVisiting': NumberOfPersonVisiting,
