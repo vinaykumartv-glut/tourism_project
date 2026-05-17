@@ -1,6 +1,6 @@
 # for data manipulation
 import pandas as pd
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.preprocessing import StandardScaler, OneHotEncoder, OrdinalEncoder
 from sklearn.compose import make_column_transformer
 from sklearn.pipeline import make_pipeline
 # for model training, tuning, and evaluation
@@ -38,16 +38,22 @@ class_weight = ytrain.value_counts()[0] / ytrain.value_counts()[1]
 class_weight
 
 # Define the preprocessing steps
+# preprocessor = make_column_transformer(
+#     ("CityTier", OrdinalEncoder(categories=[["Tier 1", "Tier 2", "Tier 3"]]), ["CityTier"],
+#     ("Occupation", OrdinalEncoder(categories=[["Salaried", "Freelancer"]]), ["Occupation"],
+#      ("TypeofContact", OrdinalEncoder(categories=[["Company Invited", "Self Inquiry"]]), ["TypeofContact"],
+#       ("MaritalStatus", OrdinalEncoder(categories=[["Single", "Married", "Divorced"]]), ["MaritalStatus"],
+#     (StandardScaler(), numerical_columns),
+#     (OneHotEncoder(handle_unknown='ignore'), categorical_columns)
+# )
 preprocessor = make_column_transformer(
-    ("CityTier", OrdinalEncoder(categories=[["Tier 1", "Tier 2", "Tier 3"]]), ["CityTier"],
-    ("Occupation", OrdinalEncoder(categories=[["Salaried", "Freelancer"]]), ["Occupation"],
-     ("TypeofContact", OrdinalEncoder(categories=[["Company Invited", "Self Inquiry"]]), ["TypeofContact"],
-      ("MaritalStatus", OrdinalEncoder(categories=[["Single", "Married", "Divorced"]]), ["MaritalStatus"],
-      
+    (OrdinalEncoder(categories=[["Tier 1", "Tier 2", "Tier 3"]]), ["CityTier"]),
+    (OrdinalEncoder(categories=[["Salaried", "Freelancer"]]), ["Occupation"]),
+    (OrdinalEncoder(categories=[["Company Invited", "Self Inquiry"]]), ["TypeofContact"]),
+    (OrdinalEncoder(categories=[["Single", "Married", "Divorced"]]), ["MaritalStatus"]),
     (StandardScaler(), numerical_columns),
     (OneHotEncoder(handle_unknown='ignore'), categorical_columns)
 )
-
 # Define base XGBoost model
 xgb_model = xgb.XGBClassifier(scale_pos_weight=class_weight, random_state=42)
 
