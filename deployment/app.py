@@ -43,7 +43,7 @@ input_data = pd.DataFrame([{
     'Age': Age,
     'TypeofContact': TypeofContact,
     'CityTier': CityTier,
-    'Occupation': Occupation,
+    'Occupation': 1 if Occupation == "Salaried" else 0,
     'Gender': Gender,
     'NumberOfPersonVisiting': NumberOfPersonVisiting,
     'PreferredPropertyStar': PreferredPropertyStar,
