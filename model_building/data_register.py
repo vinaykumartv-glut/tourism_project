@@ -1,26 +1,22 @@
-from huggingface_hub.utils import RepositoryNotFoundError, HfHubHTTPError
-from huggingface_hub import HfApi, create_repo
 import os
+from huggingface_hub import HfApi
 
+# Load token from environment
 access_key = os.getenv("HF_TOKEN")
-
-repo_id = "vinaykumartv/tourism-project-data"
-repo_type = "dataset"
-
-# Initialize API client
 api = HfApi(token=access_key)
 
-# Step 1: Check if the space exists
-try:
-    api.repo_info(repo_id=repo_id, repo_type=repo_type)
-    print(f"Space '{repo_id}' already exists. Using it.")
-except RepositoryNotFoundError:
-    print(f"Space '{repo_id}' not found. Creating new space...")
-    create_repo(repo_id=repo_id, repo_type=repo_type, private=False)
-    print(f"Space '{repo_id}' created.")
+repo_id = "vinaykumartv/tourism-project-data"   # <-- your actual username/repo
+repo_type = "dataset"
 
+# Ensure the repo exists (creates if missing)
+api.create_repo(repo_id=repo_id, repo_type=repo_type, exist_ok=True)
+
+# Upload all files in the data folder
 api.upload_folder(
-    folder_path="data", # Corrected path
+    folder_path="data",
     repo_id=repo_id,
     repo_type=repo_type,
+    commit_message="Upload dataset files"   # optional but recommended
 )
+
+print(f"✅ Dataset uploaded successfully to {repo_id}")
