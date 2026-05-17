@@ -19,36 +19,76 @@ the newly introduced **Wellness Tourism Package**.
 Fill in the customer details below to generate a prediction.
 """)
 
-# Three columns for categories
+# Three main columns
 col1, col2, col3 = st.columns(3)
 
+# --- Travel Preferences ---
 with col1:
     st.subheader("✈️ Travel Preferences")
-    TypeofContact = st.selectbox("Type of Contact", ["Company Invited", "Self Inquiry"])
-    CityTier = st.selectbox("City Tier", ["Tier 1", "Tier 2", "Tier 3"])
-    NumberOfPersonVisiting = st.number_input("Number of People Visiting", min_value=1, value=1)
-    NumberOfChildrenVisiting = st.number_input("Children Visiting (<5 years)", min_value=0, value=0)
-    PreferredPropertyStar = st.number_input("Preferred Property Star", min_value=1, max_value=5, value=3)
-    NumberOfTrips = st.number_input("Annual Trips", min_value=1, value=1)
-    Passport = st.selectbox("Passport", ["Yes", "No"])
-    OwnCar = st.selectbox("Own Car", ["Yes", "No"])
-    Tenure = st.number_input("Bank Tenure (years)", value=12)
 
+    tp1, tp2 = st.columns(2)
+    with tp1:
+        TypeofContact = st.selectbox("📞 Contact Type", ["Company Invited", "Self Inquiry"])
+    with tp2:
+        CityTier = st.selectbox("🏙️ City Tier", ["Tier 1", "Tier 2", "Tier 3"])
+
+    tp3, tp4 = st.columns(2)
+    with tp3:
+        NumberOfPersonVisiting = st.number_input("👥 People Visiting", min_value=1, value=1)
+    with tp4:
+        NumberOfChildrenVisiting = st.number_input("👶 Children (<5 yrs)", min_value=0, value=0)
+
+    tp5, tp6 = st.columns(2)
+    with tp5:
+        PreferredPropertyStar = st.number_input("⭐ Property Star", min_value=1, max_value=5, value=3)
+    with tp6:
+        NumberOfTrips = st.number_input("🛫 Annual Trips", min_value=1, value=1)
+
+    tp7, tp8 = st.columns(2)
+    with tp7:
+        Passport = st.selectbox("🛂 Passport", ["Yes", "No"])
+    with tp8:
+        OwnCar = st.selectbox("🚗 Own Car", ["Yes", "No"])
+
+    Tenure = st.number_input("🏦 Bank Tenure (years)", value=12)
+
+# --- Customer Profile ---
 with col2:
     st.subheader("👤 Customer Profile")
-    Age = st.number_input("Age", min_value=18, max_value=100, value=30)
-    Gender = st.selectbox("Gender", ["Male", "Female"])
-    MaritalStatus = st.selectbox("Marital Status", ["Single", "Married", "Divorced"])
-    Occupation = st.selectbox("Occupation", ["Salaried", "Freelancer"])
-    Designation = st.selectbox("Designation", ["Executive", "Managerial", "Professional", "Other"])
-    MonthlyIncome = st.number_input("Monthly Income", min_value=0.0, value=5000.0)
 
+    cp1, cp2 = st.columns(2)
+    with cp1:
+        Age = st.number_input("🎂 Age", min_value=18, max_value=100, value=30)
+    with cp2:
+        Gender = st.selectbox("⚧ Gender", ["Male", "Female"])
+
+    cp3, cp4 = st.columns(2)
+    with cp3:
+        MaritalStatus = st.selectbox("💍 Marital Status", ["Single", "Married", "Divorced"])
+    with cp4:
+        Occupation = st.selectbox("💼 Occupation", ["Salaried", "Freelancer"])
+
+    cp5, cp6 = st.columns(2)
+    with cp5:
+        Designation = st.selectbox("🏢 Designation", ["Executive", "Managerial", "Professional", "Other"])
+    with cp6:
+        MonthlyIncome = st.number_input("💰 Monthly Income", min_value=0.0, value=5000.0)
+
+# --- Sales Interaction ---
 with col3:
-    st.subheader("💼 Sales Interaction")
-    PitchSatisfactionScore = st.number_input("Pitch Satisfaction Score", min_value=1, max_value=5, value=3)
-    ProductPitched = st.selectbox("Product Pitched", ["Basic", "Standard", "Premium"])
-    NumberOfFollowups = st.number_input("Number of Followups", min_value=0, value=0)
-    DurationOfPitch = st.number_input("Duration of Pitch (minutes)", min_value=1, value=1)
+    st.subheader("📊 Sales Interaction")
+
+    si1, si2 = st.columns(2)
+    with si1:
+        PitchSatisfactionScore = st.number_input("⭐ Pitch Satisfaction", min_value=1, max_value=5, value=3)
+    with si2:
+        ProductPitched = st.selectbox("📦 Product Pitched", ["Basic", "Standard", "Premium"])
+
+    si3, si4 = st.columns(2)
+    with si3:
+        NumberOfFollowups = st.number_input("📞 Followups", min_value=0, value=0)
+    with si4:
+        DurationOfPitch = st.number_input("⏱️ Pitch Duration (min)", min_value=1, value=1)
 
 # Prepare input data
 input_data = pd.DataFrame([{
