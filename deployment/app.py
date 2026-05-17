@@ -41,7 +41,7 @@ DurationOfPitch = st.number_input("Duration of Pitch (Duration of the sales pitc
 # Convert categorical inputs to match model training
 input_data = pd.DataFrame([{
     'Age': Age,
-    'TypeofContact': TypeofContact,
+    'TypeofContact': 1 if TypeofContact == "Company Invited" else 0,
     'CityTier': CityTier,
     'Occupation': 1 if Occupation == "Salaried" else 0,
     'Gender': Gender,
