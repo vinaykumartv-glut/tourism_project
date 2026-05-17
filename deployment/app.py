@@ -19,20 +19,22 @@ the newly introduced **Wellness Tourism Package**.
 Fill in the customer details below to generate a prediction.
 """)
 
-# Create two columns for inputs
-col1, col2 = st.columns(2)
+# Three columns for categories
+col1, col2, col3 = st.columns(3)
 
 with col1:
+    st.subheader("👤 Customer Profile")
     Age = st.number_input("Age", min_value=18, max_value=100, value=30)
     Gender = st.selectbox("Gender", ["Male", "Female"])
     MaritalStatus = st.selectbox("Marital Status", ["Single", "Married", "Divorced"])
     Occupation = st.selectbox("Occupation", ["Salaried", "Freelancer"])
     Designation = st.selectbox("Designation", ["Executive", "Managerial", "Professional", "Other"])
     MonthlyIncome = st.number_input("Monthly Income", min_value=0.0, value=5000.0)
-    TypeofContact = st.selectbox("Type of Contact", ["Company Invited", "Self Inquiry"])
-    CityTier = st.selectbox("City Tier", ["Tier 1", "Tier 2", "Tier 3"])
 
 with col2:
+    st.subheader("✈️ Travel Preferences")
+    TypeofContact = st.selectbox("Type of Contact", ["Company Invited", "Self Inquiry"])
+    CityTier = st.selectbox("City Tier", ["Tier 1", "Tier 2", "Tier 3"])
     NumberOfPersonVisiting = st.number_input("Number of People Visiting", min_value=1, value=1)
     NumberOfChildrenVisiting = st.number_input("Children Visiting (<5 years)", min_value=0, value=0)
     PreferredPropertyStar = st.number_input("Preferred Property Star", min_value=1, max_value=5, value=3)
@@ -40,6 +42,9 @@ with col2:
     Passport = st.selectbox("Passport", ["Yes", "No"])
     OwnCar = st.selectbox("Own Car", ["Yes", "No"])
     Tenure = st.number_input("Bank Tenure (years)", value=12)
+
+with col3:
+    st.subheader("💼 Sales Interaction")
     PitchSatisfactionScore = st.number_input("Pitch Satisfaction Score", min_value=1, max_value=5, value=3)
     ProductPitched = st.selectbox("Product Pitched", ["Basic", "Standard", "Premium"])
     NumberOfFollowups = st.number_input("Number of Followups", min_value=0, value=0)
