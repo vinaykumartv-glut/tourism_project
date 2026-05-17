@@ -39,6 +39,11 @@ class_weight
 
 # Define the preprocessing steps
 preprocessor = make_column_transformer(
+    ("CityTier", OrdinalEncoder(categories=[["Tier 1", "Tier 2", "Tier 3"]]), ["CityTier"],
+    ("Occupation", OrdinalEncoder(categories=[["Salaried", "Freelancer"]]), ["Occupation"],
+     ("TypeofContact", OrdinalEncoder(categories=[["Company Invited", "Self Inquiry"]]), ["TypeofContact"],
+      ("MaritalStatus", OrdinalEncoder(categories=[["Single", "Married", "Divorced"]]), ["MaritalStatus"],
+      
     (StandardScaler(), numerical_columns),
     (OneHotEncoder(handle_unknown='ignore'), categorical_columns)
 )
