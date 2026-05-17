@@ -10,7 +10,7 @@ model_path = hf_hub_download(
 )
 model = joblib.load(model_path)
 
-# App title and description
+# Page setup
 st.set_page_config(page_title="Visit With Us", layout="wide")
 st.title("🌿 Visit With Us – Wellness Tourism Predictor")
 st.markdown("""
@@ -19,27 +19,20 @@ the newly introduced **Wellness Tourism Package**.
 Fill in the customer details below to generate a prediction.
 """)
 
-# Sidebar info
-st.sidebar.header("ℹ️ About")
-st.sidebar.write("""
-- Predicts customer interest in the Wellness Tourism Package  
-- Uses a trained ML model hosted on HuggingFace  
-- Threshold set at 0.45 for classification
-""")
+# Create two columns for inputs
+col1, col2 = st.columns(2)
 
-# Input sections
-st.header("👤 Customer Profile")
-with st.expander("Demographics"):
+with col1:
     Age = st.number_input("Age", min_value=18, max_value=100, value=30)
     Gender = st.selectbox("Gender", ["Male", "Female"])
     MaritalStatus = st.selectbox("Marital Status", ["Single", "Married", "Divorced"])
     Occupation = st.selectbox("Occupation", ["Salaried", "Freelancer"])
     Designation = st.selectbox("Designation", ["Executive", "Managerial", "Professional", "Other"])
     MonthlyIncome = st.number_input("Monthly Income", min_value=0.0, value=5000.0)
-
-with st.expander("Travel Preferences"):
     TypeofContact = st.selectbox("Type of Contact", ["Company Invited", "Self Inquiry"])
     CityTier = st.selectbox("City Tier", ["Tier 1", "Tier 2", "Tier 3"])
+
+with col2:
     NumberOfPersonVisiting = st.number_input("Number of People Visiting", min_value=1, value=1)
     NumberOfChildrenVisiting = st.number_input("Children Visiting (<5 years)", min_value=0, value=0)
     PreferredPropertyStar = st.number_input("Preferred Property Star", min_value=1, max_value=5, value=3)
@@ -47,8 +40,6 @@ with st.expander("Travel Preferences"):
     Passport = st.selectbox("Passport", ["Yes", "No"])
     OwnCar = st.selectbox("Own Car", ["Yes", "No"])
     Tenure = st.number_input("Bank Tenure (years)", value=12)
-
-with st.expander("Sales Interaction"):
     PitchSatisfactionScore = st.number_input("Pitch Satisfaction Score", min_value=1, max_value=5, value=3)
     ProductPitched = st.selectbox("Product Pitched", ["Basic", "Standard", "Premium"])
     NumberOfFollowups = st.number_input("Number of Followups", min_value=0, value=0)
@@ -86,8 +77,7 @@ if st.button("🔮 Predict Customer Interest"):
     
     st.subheader("📊 Prediction Result")
     st.metric(label="Purchase Probability", value=f"{prediction_proba:.2f}")
-    #st.success(result) if prediction == 1 else st.error(result)
     if prediction == 1:
-      st.success(result)
+        st.success(result)
     else:
-      st.error(result)
+        st.error(result)
