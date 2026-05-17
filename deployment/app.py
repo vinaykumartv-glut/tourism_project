@@ -86,4 +86,8 @@ if st.button("🔮 Predict Customer Interest"):
     
     st.subheader("📊 Prediction Result")
     st.metric(label="Purchase Probability", value=f"{prediction_proba:.2f}")
-    st.success(result) if prediction == 1 else st.error(result)
+    #st.success(result) if prediction == 1 else st.error(result)
+    if prediction == 1:
+      st.success(result)
+    else:
+      st.error(result)
