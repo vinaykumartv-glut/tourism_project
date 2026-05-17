@@ -2,11 +2,11 @@ name: TourismProject pipeline
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-  
+
 on:
   push:
     branches:
-      - main   # or whatever branch you want to trigger on
+      - main   # adjust branch as needed
   workflow_dispatch:
 
 jobs:
@@ -14,7 +14,14 @@ jobs:
   register-dataset:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install Dependencies
         run: pip install -r requirements.txt
       - name: Upload Dataset to Hugging Face Hub
@@ -26,7 +33,14 @@ jobs:
     needs: register-dataset
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install Dependencies
         run: pip install -r requirements.txt
       - name: Run Data Preparation
@@ -34,12 +48,18 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python model_building/prep.py
 
-
-  model-traning:
+  model-training:
     needs: data-prep
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install Dependencies
         run: pip install -r requirements.txt
       - name: Model Building
@@ -47,12 +67,18 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python model_building/train.py
 
-
   deploy-hosting:
+    needs: [model-training, data-prep, register-dataset]
     runs-on: ubuntu-latest
-    needs: [model-traning,data-prep,register-dataset]
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install Dependencies
         run: pip install -r requirements.txt
       - name: Push files to Frontend Hugging Face Space
