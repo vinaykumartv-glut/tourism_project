@@ -14,8 +14,8 @@ model = joblib.load(model_path)
 st.set_page_config(page_title="Visit With Us", layout="wide")
 st.title("🌿 Visit With Us – Wellness Tourism Predictor")
 st.markdown("""
-This internal tool helps staff predict whether a customer is likely to purchase 
-the newly introduced **Wellness Tourism Package**.  
+This internal tool helps staff predict whether a customer is likely to purchase
+the newly introduced **Wellness Tourism Package**.
 Fill in the customer details below to generate a prediction.
 """)
 
@@ -74,6 +74,22 @@ with col2:
     with cp6:
         MonthlyIncome = st.number_input("💰 Monthly Income", min_value=0.0, value=5000.0)
 
+# --- Sales Interaction ---
+with col3:
+    st.subheader("📊 Sales Interaction")
+
+    si1, si2 = st.columns(2)
+    with si1:
+        PitchSatisfactionScore = st.number_input("⭐ Pitch Satisfaction", min_value=1, max_value=5, value=3)
+    with si2:
+        ProductPitched = st.selectbox("📦 Product Pitched", ["Basic", "Standard", "Premium"])
+
+    si3, si4 = st.columns(2)
+    with si3:
+        NumberOfFollowups = st.number_input("📞 Followups", min_value=0, value=0)
+    with si4:
+        DurationOfPitch = st.number_input("⏱️ Pitch Duration (min)", min_value=1, value=1)
+    
     # Prediction button and output directly below Customer Profile
     classification_threshold = 0.45
     if st.button("🔮 Predict Customer Interest"):
@@ -109,19 +125,3 @@ with col2:
             st.success(result)
         else:
             st.error(result)
-
-# --- Sales Interaction ---
-with col3:
-    st.subheader("📊 Sales Interaction")
-
-    si1, si2 = st.columns(2)
-    with si1:
-        PitchSatisfactionScore = st.number_input("⭐ Pitch Satisfaction", min_value=1, max_value=5, value=3)
-    with si2:
-        ProductPitched = st.selectbox("📦 Product Pitched", ["Basic", "Standard", "Premium"])
-
-    si3, si4 = st.columns(2)
-    with si3:
-        NumberOfFollowups = st.number_input("📞 Followups", min_value=0, value=0)
-    with si4:
-        DurationOfPitch = st.number_input("⏱️ Pitch Duration (min)", min_value=1, value=1)
