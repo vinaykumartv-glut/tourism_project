@@ -90,38 +90,38 @@ with col3:
     with si4:
         DurationOfPitch = st.number_input("⏱️ Pitch Duration (min)", min_value=1, value=1)
     
-    # Prediction button and output directly below Customer Profile
-    classification_threshold = 0.45
-    if st.button("🔮 Predict Customer Interest"):
-        input_data = pd.DataFrame([{
-            'Age': Age,
-            'TypeofContact': 1 if TypeofContact == "Company Invited" else 0,
-            'CityTier': 3 if CityTier == "Tier 1" else 2 if CityTier == "Tier 2" else 1,
-            'Occupation': 1 if Occupation == "Salaried" else 0,
-            'Gender': Gender,
-            'NumberOfPersonVisiting': NumberOfPersonVisiting,
-            'PreferredPropertyStar': PreferredPropertyStar,
-            'MaritalStatus': MaritalStatus,
-            'NumberOfTrips': NumberOfTrips,
-            'Passport': 1 if Passport == "Yes" else 0,
-            'OwnCar': 1 if OwnCar == "Yes" else 0,
-            'NumberOfChildrenVisiting': NumberOfChildrenVisiting,
-            'Designation': Designation,
-            'MonthlyIncome': MonthlyIncome,
-            'PitchSatisfactionScore': PitchSatisfactionScore,
-            'ProductPitched': ProductPitched,
-            'NumberOfFollowups': NumberOfFollowups,
-            'DurationOfPitch': DurationOfPitch,
-            'Tenure': Tenure
-        }])
+# Prediction button and output directly below Customer Profile
+classification_threshold = 0.45
+if st.button("🔮 Predict Customer Interest"):
+    input_data = pd.DataFrame([{
+        'Age': Age,
+        'TypeofContact': 1 if TypeofContact == "Company Invited" else 0,
+        'CityTier': 3 if CityTier == "Tier 1" else 2 if CityTier == "Tier 2" else 1,
+        'Occupation': 1 if Occupation == "Salaried" else 0,
+        'Gender': Gender,
+        'NumberOfPersonVisiting': NumberOfPersonVisiting,
+        'PreferredPropertyStar': PreferredPropertyStar,
+        'MaritalStatus': MaritalStatus,
+        'NumberOfTrips': NumberOfTrips,
+        'Passport': 1 if Passport == "Yes" else 0,
+        'OwnCar': 1 if OwnCar == "Yes" else 0,
+        'NumberOfChildrenVisiting': NumberOfChildrenVisiting,
+        'Designation': Designation,
+        'MonthlyIncome': MonthlyIncome,
+        'PitchSatisfactionScore': PitchSatisfactionScore,
+        'ProductPitched': ProductPitched,
+        'NumberOfFollowups': NumberOfFollowups,
+        'DurationOfPitch': DurationOfPitch,
+        'Tenure': Tenure
+    }])
 
-        prediction_proba = model.predict_proba(input_data)[0, 1]
-        prediction = (prediction_proba >= classification_threshold).astype(int)
-        result = "✅ Likely to purchase the package" if prediction == 1 else "❌ Not likely to purchase the package"
+    prediction_proba = model.predict_proba(input_data)[0, 1]
+    prediction = (prediction_proba >= classification_threshold).astype(int)
+    result = "✅ Likely to purchase the package" if prediction == 1 else "❌ Not likely to purchase the package"
 
-        st.subheader("📊 Prediction Result")
-        st.metric(label="Purchase Probability", value=f"{prediction_proba:.2f}")
-        if prediction == 1:
-            st.success(result)
-        else:
-            st.error(result)
+    st.subheader("📊 Prediction Result")
+    st.metric(label="Purchase Probability", value=f"{prediction_proba:.2f}")
+    if prediction == 1:
+        st.success(result)
+    else:
+        st.error(result)
