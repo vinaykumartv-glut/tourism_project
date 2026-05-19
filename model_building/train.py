@@ -45,11 +45,11 @@ class_weight
 # Define the preprocessing steps
 preprocessor = make_column_transformer(
     (StandardScaler(), numerical_columns),
-    (OneHotEncoder(handle_unknown='ignore'), categorical_columns)
+    (OneHotEncoder(handle_unknown = 'ignore'), categorical_columns)
 )
 
 # Define base XGBoost model
-xgb_model = xgb.XGBClassifier(scale_pos_weight=class_weight, random_state=42)
+xgb_model = xgb.XGBClassifier(scale_pos_weight = class_weight, random_state = 42)
 
 # Define hyperparameter grid
 param_grid = {
@@ -67,7 +67,7 @@ model_pipeline = make_pipeline(preprocessor, xgb_model)
 # Start MLflow run
 with mlflow.start_run():
     # Hyperparameter tuning
-    grid_search = GridSearchCV(model_pipeline, param_grid, cv=5, n_jobs=-1)
+    grid_search = GridSearchCV(model_pipeline, param_grid, cv = 5, n_jobs = -1)
     grid_search.fit(Xtrain, ytrain)
 
     # Log all parameter combinations and their mean test scores
@@ -126,17 +126,17 @@ with mlflow.start_run():
 
     # Step 1: Check if the space exists
     try:
-        api.repo_info(repo_id=repo_id, repo_type=repo_type)
+        api.repo_info(repo_id = repo_id, repo_type = repo_type)
         print(f"Space '{repo_id}' already exists. Using it.")
     except RepositoryNotFoundError:
         print(f"Space '{repo_id}' not found. Creating new space...")
-        create_repo(repo_id=repo_id, repo_type=repo_type, private=False)
+        create_repo(repo_id = repo_id, repo_type = repo_type, private = False)
         print(f"Space '{repo_id}' created.")
 
     # create_repo("churn-model", repo_type="model", private=False)
     api.upload_file(
-        path_or_fileobj="best_tourism_project_model.joblib",
-        path_in_repo="best_tourism_project_model.joblib",
-        repo_id=repo_id,
-        repo_type=repo_type,
+        path_or_fileobj = "best_tourism_project_model.joblib",
+        path_in_repo = "best_tourism_project_model.joblib",
+        repo_id = repo_id,
+        repo_type = repo_type,
     )
