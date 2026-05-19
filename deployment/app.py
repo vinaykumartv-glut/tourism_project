@@ -5,13 +5,13 @@ import joblib
 
 # Download and load the model
 model_path = hf_hub_download(
-    repo_id="vinaykumartv/tourism-project-model",
-    filename="best_tourism_project_model.joblib"
+    repo_id = "vinaykumartv/tourism-project-model",
+    filename = "best_tourism_project_model.joblib"
 )
 model = joblib.load(model_path)
 
 # Page setup
-st.set_page_config(page_title="Visit With Us", layout="wide")
+st.set_page_config(page_title = "Visit With Us", layout="wide")
 st.title("🌿 Visit With Us – Wellness Tourism Predictor")
 st.markdown("""
 This internal tool helps staff predict whether a customer is likely to purchase
@@ -120,7 +120,7 @@ if st.button("🔮 Predict Customer Interest"):
     result = "✅ Likely to purchase the package" if prediction == 1 else "❌ Not likely to purchase the package"
 
     st.subheader("📊 Prediction Result")
-    st.metric(label="Purchase Probability", value=f"{prediction_proba:.2f}")
+    st.metric(label = "Purchase Probability", value = f"{prediction_proba:.2f}")
     if prediction == 1:
         st.success(result)
     else:
