@@ -30,9 +30,9 @@ with st.expander("👤 Customer Profile", expanded=True):
         Gender = st.selectbox("⚧ Gender", ["Male", "Female"])
         MaritalStatus = st.selectbox("💍 Marital Status", ["Single", "Married", "Divorced"])
         Occupation = st.selectbox("💼 Occupation", ["Salaried", "Freelancer"])
+        Designation = st.selectbox("🏢 Designation", ["Executive", "Managerial", "Professional", "Other"])
 
     with col2:
-        Designation = st.selectbox("🏢 Designation", ["Executive", "Managerial", "Professional", "Other"])
         MonthlyIncome = st.number_input("💰 Monthly Income", min_value=0.0, value=5000.0, step=500.0)
         NumberOfPersonVisiting = st.number_input("👥 People Visiting", min_value=1, value=1)
         NumberOfChildrenVisiting = st.number_input("👶 Children (<5 yrs)", min_value=0, value=0)
